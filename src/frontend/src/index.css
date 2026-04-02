@@ -1,0 +1,301 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("/assets/fonts/JetBrainsMono.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("/assets/fonts/BricolageGrotesque.woff2") format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "GeistMono";
+  src: url("/assets/fonts/GeistMono.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@layer base {
+  /* ============================================================
+     Light mode tokens — developer tool, clean bright palette
+     ============================================================ */
+  :root {
+    --radius: 0.5rem;
+
+    /* Base surfaces */
+    --background: 0.97 0.003 240; /* near-white w/ cool tint */
+    --foreground: 0.18 0.015 250; /* very dark slate */
+
+    /* Cards & panels */
+    --card: 0.99 0.002 240;
+    --card-foreground: 0.18 0.015 250;
+    --popover: 0.99 0.002 240;
+    --popover-foreground: 0.18 0.015 250;
+
+    /* Primary: blue */
+    --primary: 0.55 0.19 240; /* #3B82F6-ish */
+    --primary-foreground: 0.99 0 0;
+
+    /* Secondary */
+    --secondary: 0.92 0.01 240;
+    --secondary-foreground: 0.25 0.02 250;
+
+    /* Muted */
+    --muted: 0.93 0.008 240;
+    --muted-foreground: 0.52 0.025 250;
+
+    /* Accent: cyan */
+    --accent: 0.78 0.13 210; /* #38BDF8-ish */
+    --accent-foreground: 0.12 0.03 230;
+
+    /* Destructive */
+    --destructive: 0.577 0.245 27.325;
+    --destructive-foreground: 0.985 0 0;
+
+    /* Borders & inputs */
+    --border: 0.88 0.015 240;
+    --input: 0.88 0.015 240;
+    --ring: 0.55 0.19 240;
+
+    /* Code editor */
+    --code-bg: 0.96 0.005 240;
+    --code-keyword: 0.62 0.22 340; /* pink */
+    --code-string: 0.72 0.17 150; /* green */
+    --code-comment: 0.55 0.02 250; /* gray */
+    --code-default: 0.28 0.025 240;
+
+    /* Charts */
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.6 0.118 184.704;
+    --chart-3: 0.398 0.07 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.08;
+
+    /* Sidebar */
+    --sidebar: 0.97 0.003 240;
+    --sidebar-foreground: 0.18 0.015 250;
+    --sidebar-primary: 0.55 0.19 240;
+    --sidebar-primary-foreground: 0.99 0 0;
+    --sidebar-accent: 0.92 0.01 240;
+    --sidebar-accent-foreground: 0.25 0.02 250;
+    --sidebar-border: 0.88 0.015 240;
+    --sidebar-ring: 0.55 0.19 240;
+  }
+
+  /* ============================================================
+     Dark mode tokens — designer-tool SaaS dark palette
+     ============================================================ */
+  .dark {
+    /* Base surfaces — blue-black gradient feel */
+    --background: 0.115 0.02 252; /* #0B0F14-ish very dark blue */
+    --foreground: 0.91 0.015 240; /* #E5E7EB-ish */
+
+    /* Cards/panels — deep slate */
+    --card: 0.165 0.025 250; /* #111827 */
+    --card-foreground: 0.91 0.015 240;
+    --popover: 0.165 0.025 250;
+    --popover-foreground: 0.91 0.015 240;
+
+    /* Primary: blue */
+    --primary: 0.55 0.19 240; /* #3B82F6 */
+    --primary-foreground: 0.99 0 0;
+
+    /* Secondary */
+    --secondary: 0.21 0.03 250; /* #1F2937 */
+    --secondary-foreground: 0.91 0.015 240;
+
+    /* Muted */
+    --muted: 0.21 0.03 250;
+    --muted-foreground: 0.62 0.03 240; /* #94A3B8 */
+
+    /* Accent: cyan */
+    --accent: 0.76 0.12 210; /* #38BDF8 */
+    --accent-foreground: 0.1 0.02 240;
+
+    /* Destructive */
+    --destructive: 0.704 0.191 22.216;
+    --destructive-foreground: 0.985 0 0;
+
+    /* Borders & inputs */
+    --border: 0.24 0.03 248; /* #1F2A37 */
+    --input: 0.24 0.03 248;
+    --ring: 0.76 0.12 210; /* cyan ring */
+
+    /* Code editor */
+    --code-bg: 0.11 0.02 248; /* #0B1220 */
+    --code-keyword: 0.72 0.2 340; /* pink  #F472B6 */
+    --code-string: 0.85 0.18 150; /* green #86EFAC */
+    --code-comment: 0.45 0.03 248; /* gray  #64748B */
+    --code-default: 0.82 0.02 240; /* #CBD5E1 */
+
+    /* Charts */
+    --chart-1: 0.488 0.243 264.376;
+    --chart-2: 0.696 0.17 162.48;
+    --chart-3: 0.769 0.188 70.08;
+    --chart-4: 0.627 0.265 303.9;
+    --chart-5: 0.645 0.246 16.439;
+
+    /* Sidebar */
+    --sidebar: 0.165 0.025 250;
+    --sidebar-foreground: 0.91 0.015 240;
+    --sidebar-primary: 0.55 0.19 240;
+    --sidebar-primary-foreground: 0.99 0 0;
+    --sidebar-accent: 0.21 0.03 250;
+    --sidebar-accent-foreground: 0.91 0.015 240;
+    --sidebar-border: 0.24 0.03 248;
+    --sidebar-ring: 0.76 0.12 210;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    color-scheme: dark;
+  }
+
+  html.light {
+    color-scheme: light;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: "JetBrains Mono", "GeistMono", monospace;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: oklch(var(--border));
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(var(--muted-foreground) / 0.5);
+}
+
+/* ============================================================
+   Syntax highlight token classes — vivid OKLCH palette
+   ============================================================ */
+
+/* Base tokens */
+.token-keyword {
+  color: oklch(0.72 0.2 270); /* purple/indigo */
+}
+.token-string {
+  color: oklch(0.76 0.17 130); /* green */
+}
+.token-comment {
+  color: oklch(0.6 0.06 220);
+  font-style: italic; /* gray-blue */
+}
+.token-default {
+  color: oklch(var(--code-default));
+}
+
+/* HTML tokens */
+.token-tag {
+  color: oklch(0.72 0.18 220); /* sky blue */
+}
+.token-attr {
+  color: oklch(0.78 0.15 165); /* teal green */
+}
+.token-punctuation {
+  color: oklch(0.65 0.05 250); /* muted blue-gray */
+}
+
+/* CSS tokens */
+.token-selector {
+  color: oklch(0.75 0.18 145); /* lime green */
+}
+.token-at-rule {
+  color: oklch(0.7 0.2 295); /* violet */
+}
+
+/* Shared number/value token */
+.token-number {
+  color: oklch(0.78 0.18 50); /* orange */
+}
+
+/* JS tokens */
+.token-function {
+  color: oklch(0.75 0.18 195); /* cyan */
+}
+.token-operator {
+  color: oklch(0.72 0.18 350); /* pink/rose */
+}
+
+/* Canvas grid dots */
+.canvas-grid {
+  background-image: radial-gradient(
+    circle,
+    oklch(var(--border)) 1px,
+    transparent 1px
+  );
+  background-size: 24px 24px;
+}
+
+/* Disable text selection during drag */
+.no-select {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Focus glow effect */
+.focus-glow:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px oklch(0.76 0.12 210), 0 0 12px 2px
+    oklch(0.76 0.12 210 / 0.4);
+}
+
+/* Typing indicator animation */
+@keyframes typingBounce {
+  0%,
+  80%,
+  100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-6px);
+  }
+}
+.typing-dot {
+  animation: typingBounce 1.2s ease-in-out infinite;
+}
+.typing-dot:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.typing-dot:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* Smooth transitions for theme switching */
+* {
+  transition-property: background-color, border-color, color;
+  transition-duration: 150ms;
+  transition-timing-function: ease;
+}
+/* But NOT transform transitions (don't override drag) */
+.no-theme-transition {
+  transition: none !important;
+}
